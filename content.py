@@ -435,6 +435,7 @@ MODES = {
 
         dict(tag="Premier League · 8 seasons", title="Possession vs. Box Entry",
              scale="160 squad-seasons · 23 possession metrics",
+             cover="assets/covers/possession_metrics.png",
              stack="Python · cross-validation · recruitment analytics",
              lead="I tested 23 possession metrics across eight Premier League seasons. On clubs "
                   "the model had never seen, touches in the opposition box on their own did "
