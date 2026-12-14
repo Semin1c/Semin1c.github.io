@@ -411,9 +411,10 @@ MODES = {
              scale="Three affiliated junior programmes · 30+ products",
              stack="Shopify · Printful · Eventbrite · web ops · event design",
              lead="A junior hockey club had no direct-to-fan channel and no consistent record of "
-                  "what happened in its own games. I built the first and I'm working on the "
-                  "second. The storefront, the ticketing and the schedule are live, so this is "
-                  "the one project on here you can click rather than take my word for.",
+                  "what happened in its own games. I co-led the first, working front to back "
+                  "with a colleague, and I'm working on the second. The storefront, the "
+                  "ticketing and the schedule are live, so this is the one project here you "
+                  "can click rather than take my word for.",
              useful=(
                  "The store runs on one Shopify backend across all three programmes rather than "
                  "three separate stores, with each club's catalogue served through its own view. "
