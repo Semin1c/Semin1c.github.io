@@ -407,31 +407,37 @@ MODES = {
     proj_title="Questions about how the game actually works",
     proj_lede="Possession, home advantage, competitive balance, the calendar — and the tracking groundwork that has to exist before any of it is possible.",
     projects=[
-        dict(tag="Hockey · Current", title="Ontario Jr. Reign — Digital & Event Tracking",
-             scale="Three affiliated junior programmes",
-             stack="Shopify · Printful · web ops · event design",
-             lead="Two halves of the same job. The public one is shipped and you can click it: "
-                  "the club's ticketing and team store, and a schedule that pulls from the "
-                  "official USPHL feed rather than being retyped each week. The internal one is "
-                  "a standard for what gets recorded during a game, built with the GMs and "
-                  "coaches rather than handed to them.",
+        dict(tag="Hockey · Current", title="Ontario Jr. Reign — Storefront, Ticketing & Tracking",
+             scale="Three affiliated junior programmes · 30+ products",
+             stack="Shopify · Printful · Eventbrite · web ops · event design",
+             lead="A junior hockey club had no direct-to-fan channel and no consistent record of "
+                  "what happened in its own games. I built the first and I'm working on the "
+                  "second. The storefront, the ticketing and the schedule are live, so this is "
+                  "the one project on here you can click rather than take my word for.",
              useful=(
-                 "Everything analytical downstream depends on the second half existing first. "
-                 "Agreeing which events matter, who records them and in what form is the "
-                 "difference between a programme that can run the same analysis every season "
-                 "and one that starts from nothing each year — and at this level that groundwork "
-                 "is usually the whole problem, not the modelling."),
-             method="<span class='todo'>[Simon — these are public so they can carry your name, "
-                    "but I don't want to overstate what's yours on a real club's site. Tell me "
-                    "which parts you built or led: the storefronts across all three programmes, "
-                    "the ticketing pages, the schedule automation, the site itself? And roughly "
-                    "what it replaced — manual updates, no store at all, tickets handled "
-                    "elsewhere? I'll write it to match.]</span>",
+                 "The store runs on one Shopify backend across all three programmes rather than "
+                 "three separate stores, with each club's catalogue served through its own view. "
+                 "That means one place to manage products and fulfilment instead of three, which "
+                 "matters a lot when nobody is doing this full time. Everything is print-on-"
+                 "demand through Printful, so a junior club carries no inventory and no "
+                 "unsold-stock risk — and select items take a player's own number, which is most "
+                 "of why a parent buys anything. Tickets run season and single-game through "
+                 "Eventbrite, and the schedule reads the official USPHL feed instead of being "
+                 "retyped each week, which is the kind of small automation that stops a public "
+                 "page going stale when everyone gets busy."),
+             method="The other half is less visible and probably matters more. There was no "
+                    "shared standard for what gets recorded during a game across the three "
+                    "programmes, so I've been building one with the GMs and coaches rather than "
+                    "handing them a schema and hoping — agreeing which events are worth "
+                    "capturing, who records them, and in what form, so next season's data can "
+                    "actually be compared with this one. At this level that groundwork is "
+                    "usually the whole problem. The modelling is the easy part, and there is "
+                    "nothing to model until someone has written down what counts.",
              links=[("Team store", "https://www.ontariojrreign.com/team-store"),
                     ("Tickets", "https://www.ontariojrreign.com/tickets"),
                     ("Schedule", "https://www.ontariojrreign.com/schedule1")],
              repo=None,
-             note="Club work — the public pages are linked above; the tracking framework is in progress."),
+             note="Club work — the public pages are above; the tracking framework is in progress."),
 
         dict(tag="Premier League · 8 seasons", title="Possession vs. Box Entry",
              scale="160 squad-seasons · 23 possession metrics",
