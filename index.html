@@ -422,7 +422,16 @@ document.querySelector('.modes').addEventListener('click',e=>{
 let start=null;
 try{start=new URL(location.href).searchParams.get('mode')}catch(e){}
 if(!ACCENTS[start]){try{start=localStorage.getItem('mode')}catch(e){}}
-applyMode(ACCENTS[start]?start:'analyst',false);
+const MODE0=ACCENTS[start]?start:'analyst';
+applyMode(MODE0,false);
+/* An inbound #link lands while every mode block is still hidden, so the browser
+   finds nothing to scroll to. Go there now that this mode's block is showing.
+   The second lookup catches older links written before ids carried the mode. */
+if(location.hash){
+  const want=decodeURIComponent(location.hash.slice(1));
+  const t=document.getElementById(want)||document.getElementById(MODE0+'-'+want);
+  if(t) requestAnimationFrame(()=>t.scrollIntoView());
+}
 addEventListener('resize',()=>{const a=document.querySelector('.modes a[aria-current="true"]');if(a)movePill(a)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   e.target.querySelectorAll('.bfill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*70));
