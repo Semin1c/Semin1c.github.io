@@ -500,7 +500,7 @@ def shell(title, active, body):
 {body}
 <div class="cstrip">
   <div class="lead"><h3>Get in touch</h3>
-    <p>Open to analyst roles from May 2026. Email is the quickest way to reach me.</p></div>
+    <p>Open to analyst roles now. Email is the quickest way to reach me.</p></div>
   <div class="acts">
     <a class="btn btn-primary" href="mailto:{SHARED['email']}">Email me</a>
     <a class="btn btn-ghost" href="contact.html" data-keepmode>All contact details</a>
@@ -524,9 +524,9 @@ def per_mode(render):
         f'<div data-mode-block="{k}" hidden>{render(m)}</div>' for k, m in MODES.items())
 
 
-def card(p):
+def card(p, k):
     """Home-page teaser: the name, the finding, and a way into the full entry."""
-    return f"""<a class="card" href="projects.html#{slug(p['title'])}" data-keepmode>
+    return f"""<a class="card" href="projects.html#{anchor(k, p['title'])}" data-keepmode>
   <div class="tag">{p['tag']}</div>
   <h3>{p['title']}</h3>
   <p>{p['lead']}</p>
@@ -538,7 +538,12 @@ def slug(title):
     return "".join(c.lower() if c.isalnum() else "-" for c in title).strip("-")
 
 
-def entry(p):
+def anchor(mode_key, title):
+    """Both modes render every entry, so an id has to name its mode to stay unique."""
+    return f"{mode_key}-{slug(title)}"
+
+
+def entry(p, k):
     """One project: what it is, what it found, one chart, the caveat, method last."""
     if p.get("viz"):
         visual = barchart(p["viz"])
@@ -565,7 +570,7 @@ def entry(p):
 
     cover = (f'<div class="cover"><img src="{p["cover"]}" alt="" aria-hidden="true"></div>'
              if p.get("cover") else "")
-    return f"""<article class="proj" id="{slug(p['title'])}">
+    return f"""<article class="proj" id="{anchor(k, p['title'])}">
   {cover}
   <div class="ptag">{p['tag']}</div>
   <h3>{p['title']}</h3>
@@ -678,7 +683,7 @@ def page_index():
         return f"""<div class="kicker">Selected work</div>
 <h2>{m['proj_title']}</h2>
 <p class="prose">{m['proj_lede']}</p>
-<div class="cards">{''.join(card(p) for p in m['projects'][:3])}</div>
+<div class="cards">{''.join(card(p, m['key']) for p in m['projects'][:3])}</div>
 <div class="note">Three here, the rest on <a href="{SHARED['github']}">GitHub</a> —
 a portfolio should be read, not scrolled past.</div>"""
 
@@ -751,8 +756,8 @@ def page_projects():
   <div class="rule"></div>
   <p class="lede">{m['proj_lede']}</p>
 </div>
-<div class="jump">{''.join(f'<a href="#{slug(p["title"])}">{p["title"]}</a>' for p in m['projects'])}</div>
-{''.join(entry(p) for p in m['projects'])}
+<div class="jump">{''.join(f'<a href="#{anchor(m["key"], p["title"])}">{p["title"]}</a>' for p in m['projects'])}</div>
+{''.join(entry(p, m['key']) for p in m['projects'])}
 <div class="note">Most of these have a repository with the code, the data where it can be
 shared, and a longer write-up. More at <a href="{SHARED['github']}">github.com/Semin1c</a>.</div>"""
 

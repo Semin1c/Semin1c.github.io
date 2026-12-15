@@ -11,10 +11,10 @@ BASE = "/Users/7ang/Desktop/Github Academic Project"
 
 SHARED = dict(
     name="Simon Chen",
-    currently_updated="Updated September 2026",
+    currently_updated="Updated December 2026",
     currently=[
-        ("Finishing", "My Master's at USC Marshall — graduating May 2026."),
-        ("Looking for", "Analyst roles starting next summer, in business or in sport."),
+        ("Finished", "My Master's at USC Marshall, May 2026."),
+        ("Looking for", "Analyst roles, in business or in sport. Available now."),
         ("Watching", "Real Madrid, and whatever else is on. I'll take a live game over almost anything."),
         ("Weekends", "A pickup game, football or basketball. A film in an actual cinema. A good meal."),
         ("Recently", "The 2026 World Cup, in person."),
@@ -38,7 +38,7 @@ SHARED = dict(
          "Pull data from wherever it lives and get it into a usable state, which is most of it. Then "
          "the analysis, and then the part that decides whether any of it mattered — explaining it to "
          "someone who has to act on it."),
-        ("You're still in school. What can you actually do?",
+        ("You just graduated. What have you actually done?",
          "I've spent two summers and an ongoing role doing this work for real — building the pipeline "
          "a performance team ran on, and running analytics projects across a 200+ member lab. The "
          "coursework is where I experiment; the jobs are where I learned what holds up."),
@@ -274,6 +274,9 @@ MODES = {
 
         dict(tag="Athlete performance · Excel Sports Management", title="Athlete Testing Pipeline & Client Reporting",
              scale="200+ athletes, elite high school to pro · 5+ systems and APIs",
+             cover="assets/covers/esm_pipeline_analyst.png",
+             fig="assets/figures/analyst/pipeline.png",
+             cap="Five systems in, one record out. The box in the middle is where the time goes.",
              stack="R · Python · R Shiny · Streamlit · ETL",
              lead="Before this existed, someone on the team was taking a laptop to the beach at "
                   "the weekend to merge Excel sheets by hand — one sheet per test, per athlete. "
@@ -330,7 +333,7 @@ MODES = {
         ("Languages", "English and Chinese (bilingual) · Spanish (intermediate)"),
     ],
     contact_title="Open to analyst roles",
-    contact_lede="Looking for data and business analyst positions, starting May 2026. "
+    contact_lede="Looking for data and business analyst positions, available now. "
                  "Email is the fastest way to reach me.",
 ),
 
@@ -591,6 +594,9 @@ MODES = {
 
         dict(tag="Athlete performance · Excel Sports Management", title="Athlete Testing Pipeline & Client Reporting",
              scale="200+ athletes, elite high school to pro · 5+ systems and APIs",
+             cover="assets/covers/esm_pipeline_sports.png",
+             fig="assets/figures/sports/pipeline.png",
+             cap="Five systems in, one record out. The box in the middle is where the time goes.",
              stack="R · Python · R Shiny · Streamlit · athlete monitoring",
              lead="Before this existed, someone on the team was taking a laptop to the beach at "
                   "the weekend to merge Excel sheets by hand — one sheet per test, per athlete. "
@@ -647,7 +653,7 @@ MODES = {
         ("Languages", "English and Chinese (bilingual) · Spanish (intermediate)"),
     ],
     contact_title="Open to sports analytics roles",
-    contact_lede="Looking for analyst positions with clubs, leagues and performance groups, "
-                 "starting May 2026. Email is the fastest way to reach me.",
+    contact_lede="Looking for analyst positions with clubs, leagues and performance groups. "
+                 "Available now, and email is the fastest way to reach me.",
 ),
 }
