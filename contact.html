@@ -357,7 +357,7 @@ function applyMode(m,animate){
     document.querySelectorAll('a[data-keepmode]').forEach(a=>{
       try{const u=new URL(a.href,location.href);u.searchParams.set('mode',m);
           if(ed==='1') u.searchParams.set('edit','1');
-          a.href=u.pathname.split('/').pop()+u.search;}catch(e){}
+          a.href=u.pathname.split('/').pop()+u.search+u.hash;}catch(e){}
     });
     document.title=document.title.replace(/ — .*$/,'') + ' — ' + c.title;
     try{localStorage.setItem('mode',m)}catch(e){}
