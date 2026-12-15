@@ -43,8 +43,10 @@ SHARED = dict(
          "a performance team ran on, and running analytics projects across a 200+ member lab. The "
          "coursework is where I experiment; the jobs are where I learned what holds up."),
         ("Do you need visa sponsorship?",
-         "<span class='todo'>[Simon — answer this plainly. It's the first thing a US recruiter checks, "
-         "and being upfront saves everyone a round of email.]</span>"),
+         "I'm on an F-1 and currently on OPT. My work authorisation runs to June 2027, and "
+         "because the degree is STEM-designated I'm eligible for the 24-month extension after "
+         "that — so roughly three years with no sponsorship needed, and H-1B after that. Worth "
+         "saying up front rather than having it come up in week three."),
         ("What are you like to work with?",
          "Team-first, and not an aggressive person — which I've stopped treating as something to "
          "apologise for. People get to do these roles their own way, and the useful thing is knowing "
@@ -270,16 +272,56 @@ MODES = {
                     "the real one — and 67% of shuffles beat it.",
              repo="https://github.com/Semin1c/people-analytics-dashboards"),
 
-        dict(tag="Sports performance · Internship", title="Athlete Data Pipeline & Reporting Tools",
-             scale="200+ athletes · 5+ sources and APIs",
+        dict(tag="Athlete performance · Excel Sports Management", title="Athlete Testing Pipeline & Client Reporting",
+             scale="200+ athletes, elite high school to pro · 5+ systems and APIs",
              stack="R · Python · R Shiny · Streamlit · ETL",
-             lead="<span class='todo'>[Simon — this is the ESM slot you asked for. You said this "
-                  "is the work you're actually proud of, because it got used. Tell me what you "
-                  "can say about it: what the team couldn't do before, what you built, what "
-                  "changed after. No athlete data and no client identifiers — I'll write it as a "
-                  "case study from whatever you're comfortable sharing.]</span>",
+             lead="Before this existed, someone on the team was taking a laptop to the beach at "
+                  "the weekend to merge Excel sheets by hand — one sheet per test, per athlete. "
+                  "An athlete tested in the morning and got their report that afternoon if they "
+                  "were lucky, the next day if they weren't. A colleague and I rebuilt the "
+                  "collection and cleaning end of it. A report now takes about five seconds, and "
+                  "the group can run three to five athletes a day instead of finishing yesterday's. "
+                  "It's the work I'm proudest of, and not for the modelling — it's the thing I've "
+                  "built that people kept using after I left.",
+             useful_label="What it does",
+             useful=(
+                 "Four pieces that only work together. The pipeline takes what each system "
+                 "exports — force plates, speed and hockey-dynamics equipment, the rest of the "
+                 "facility — cleans it, runs the conversions, and writes it into one database "
+                 "that reaches back across elite high-school, college and professional athletes. "
+                 "The dashboards and quadrant reports sit on that. When a new client comes in "
+                 "for a first tryout, the chart puts them against the right population straight "
+                 "away, so the conversation starts at where they are and what to work on; for "
+                 "athletes already with the group it's the same view against their own history. "
+                 "The clustering work was for baseball — body composition, pitching velocity, a "
+                 "lot of dimensions at once — grouping players for training and evaluation "
+                 "rather than reading twenty columns one at a time. The people opening these are "
+                 "data scientists, strength and conditioning coaches, skills coaches, agents and "
+                 "some of the athletes themselves. Prep for an athlete review used to take hours "
+                 "and had to start the day before. The group has since made the whole thing more "
+                 "automatic than it was when I left, which is roughly what you want to happen to "
+                 "something you build."),
+             method="Two things were harder than they sound. The first is identity. There were no "
+                    "IDs when I arrived, and the names genuinely collide — same name, same birth "
+                    "year, same position, same hometown, and in a couple of cases all four. A "
+                    "colleague and I worked through that and wrote the data dictionary so it "
+                    "would stay fixed after we left.<br><br>The second is that every machine "
+                    "defines its metrics differently and exports them raw. Relative peak force or "
+                    "rate of force development has to be computed, not read off, and the units "
+                    "don't agree between systems — some are consistently about a second out from "
+                    "each other on the same test, which you only find by running them against "
+                    "each other. So the combined table has to be unified, which means deciding "
+                    "what to convert, what to keep and what to drop. We kept the raw tables "
+                    "alongside the clean ones, because once a session is reduced to the useful "
+                    "variables you can't get back to the ones you didn't think you'd need."
+                    "<br><br>Then the ordinary mess. Athletes vary within a session, some trials "
+                    "are outliers, and if a first attempt goes badly they take another — so the "
+                    "pipeline has to know which trial is which and what the rule is for the one "
+                    "that counts. That is most of what the cleaning actually does.",
              repo=None,
-             note="Employer work — case study, no athlete data or client identifiers."),
+             note="Employer work, so no athlete data, no names and no figures out of the "
+                  "database. The populations behind it are AHL, NFL, NBA and MLB athletes "
+                  "alongside college and top-rated high-school players."),
     ],
     skills=[
         ("Analytics & modelling", "SQL · Python · R · Regression · Classification · Clustering · Forecasting · A/B testing"),
@@ -547,16 +589,56 @@ MODES = {
                  note="Points <em>per match</em>, because MLS and the Bundesliga play 34 games "
                       "while the rest play 38. Over the same period Bayern won 11 of 14 Bundesliga titles.")),
 
-        dict(tag="Sports performance · Internship", title="Athlete Data Pipeline & Reporting Tools",
-             scale="200+ athletes · 5+ sources and APIs",
+        dict(tag="Athlete performance · Excel Sports Management", title="Athlete Testing Pipeline & Client Reporting",
+             scale="200+ athletes, elite high school to pro · 5+ systems and APIs",
              stack="R · Python · R Shiny · Streamlit · athlete monitoring",
-             lead="<span class='todo'>[Simon — this is the ESM slot you asked for. You said this "
-                  "is the work you're actually proud of, because it got used. Tell me what you "
-                  "can say about it: what the team couldn't do before, what you built, what "
-                  "changed after. No athlete data and no client identifiers — I'll write it as a "
-                  "case study from whatever you're comfortable sharing.]</span>",
+             lead="Before this existed, someone on the team was taking a laptop to the beach at "
+                  "the weekend to merge Excel sheets by hand — one sheet per test, per athlete. "
+                  "An athlete tested in the morning and got their report that afternoon if they "
+                  "were lucky, the next day if they weren't. A colleague and I rebuilt the "
+                  "collection and cleaning end of it. A report now takes about five seconds, and "
+                  "the group can run three to five athletes a day instead of finishing yesterday's. "
+                  "It's the work I'm proudest of, and not for the modelling — it's the thing I've "
+                  "built that people kept using after I left.",
+             useful_label="What it does",
+             useful=(
+                 "Four pieces that only work together. The pipeline takes what each system "
+                 "exports — force plates, speed and hockey-dynamics equipment, the rest of the "
+                 "facility — cleans it, runs the conversions, and writes it into one database "
+                 "that reaches back across elite high-school, college and professional athletes. "
+                 "The dashboards and quadrant reports sit on that. When a new client comes in "
+                 "for a first tryout, the chart puts them against the right population straight "
+                 "away, so the conversation starts at where they are and what to work on; for "
+                 "athletes already with the group it's the same view against their own history. "
+                 "The clustering work was for baseball — body composition, pitching velocity, a "
+                 "lot of dimensions at once — grouping players for training and evaluation "
+                 "rather than reading twenty columns one at a time. The people opening these are "
+                 "data scientists, strength and conditioning coaches, skills coaches, agents and "
+                 "some of the athletes themselves. Prep for an athlete review used to take hours "
+                 "and had to start the day before. The group has since made the whole thing more "
+                 "automatic than it was when I left, which is roughly what you want to happen to "
+                 "something you build."),
+             method="Two things were harder than they sound. The first is identity. There were no "
+                    "IDs when I arrived, and the names genuinely collide — same name, same birth "
+                    "year, same position, same hometown, and in a couple of cases all four. A "
+                    "colleague and I worked through that and wrote the data dictionary so it "
+                    "would stay fixed after we left.<br><br>The second is that every machine "
+                    "defines its metrics differently and exports them raw. Relative peak force or "
+                    "rate of force development has to be computed, not read off, and the units "
+                    "don't agree between systems — some are consistently about a second out from "
+                    "each other on the same test, which you only find by running them against "
+                    "each other. So the combined table has to be unified, which means deciding "
+                    "what to convert, what to keep and what to drop. We kept the raw tables "
+                    "alongside the clean ones, because once a session is reduced to the useful "
+                    "variables you can't get back to the ones you didn't think you'd need."
+                    "<br><br>Then the ordinary mess. Athletes vary within a session, some trials "
+                    "are outliers, and if a first attempt goes badly they take another — so the "
+                    "pipeline has to know which trial is which and what the rule is for the one "
+                    "that counts. That is most of what the cleaning actually does.",
              repo=None,
-             note="Employer work — case study, no athlete data or client identifiers."),
+             note="Employer work, so no athlete data, no names and no figures out of the "
+                  "database. The populations behind it are AHL, NFL, NBA and MLB athletes "
+                  "alongside college and top-rated high-school players."),
     ],
     skills=[
         ("Analytics & modelling", "Python · SQL · R · Regression · Classification · Clustering · Time series · Predictive modelling"),
