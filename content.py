@@ -13,19 +13,63 @@ SHARED = dict(
     name="Simon Chen",
     currently_updated="Updated December 2026",
     currently=[
-        ("Finished", "My Master's at USC Marshall, May 2026."),
-        ("Looking for", "Analyst roles, in business or in sport. Available now."),
         ("Watching", "Real Madrid, and whatever else is on. I'll take a live game over almost anything."),
         ("Weekends", "A pickup game, football or basketball. A film in an actual cinema. A good meal."),
-        ("Recently", "The 2026 World Cup, in person."),
     ],
-    portrait='<div class="portrait ph">Photo of Simon goes here — drop a file in '
-             'assets/ and point this at it</div>',
+    # One story in both modes. Each mode picks its own opening line and section order.
+    about={
+        "path": ("How I got here", [
+            "I came from China to UC Irvine at eighteen, in the middle of Covid, thinking I would go "
+            "into finance. Then I did the balance sheets and the investment classes, and it just "
+            "didn't excite me. You can understand the economics really well and still be wrong.",
+            "At USC I realized how much data is used in sports. So I gave it a shot, got connected "
+            "with a professor at the Trojan Sports Research Lab, and it kinda went from there. I'm "
+            "still young, and I felt like if I don't try this now, maybe later I won't have the choice.",
+        ]),
+        "work": ("Work people actually used", [
+            "At Excel Sports Management, we used to bring our laptops to the beach on weekends to "
+            "merge Excel sheets for athlete reports. I worked with a colleague on a pipeline for it, "
+            "and now a report takes about five seconds. I also built tools there that the staff kept "
+            "using after I left.",
+            "I would say reliable is what I care about most.",
+        ]),
+        "with": ("Working with me", [
+            "I ask a lot of questions. If I have a doubt, I'll just say it. People tell me I'm warm "
+            "and genuine, and some say a little nerdy, which is fair.",
+            "I also work with a lot of coaches and agents who don't need the math, so I try to use "
+            "their language. For example, I explain a clustering model like train tracks: each "
+            "athlete takes the one toward the group they're most similar to.",
+        ]),
+        "outside": ("Outside work", [
+            "I watched Ronaldo on TV for over a decade. In the summer of 2024 I went to Germany for "
+            "the Euros and finally saw him in person with my best friend, Portugal against Slovenia "
+            "in Frankfurt, and then against France in Hamburg. I know it wasn't the best time of his "
+            "career. But there were fans from all over the world, speaking different languages, all "
+            "cheering for him. I was a little speechless.",
+            "Two years later I went to Houston for Portugal's first game of the 2026 World Cup, "
+            "against DR Congo.",
+            "From home I miss the food, the people and the heavy snow. People there are outgoing. "
+            "I'm not the loudest one, but I kept that energy.",
+        ]),
+        "now": ("Now", [
+            "I'm looking for an analyst role, in business or in sports. I really liked working "
+            "closely with players, coaches and the people who run a team, and I'd love to do that "
+            "again.",
+        ]),
+    },
+    # Each photo shows only once assets/about/<name>.jpg exists. Portrait sits in the
+    # opening, the other three in a row under "Outside work".
+    about_photos={
+        "portrait": ("Simon Chen", None),
+        "match": ("Simon at a match", None),
+        "playing": ("Simon playing", None),
+        "home": ("Simon with friends", None),
+    },
     affiliations=[
         dict(name="USC Marshall", role="MS Business Analytics", file="usc", brand="#990000"),
         dict(name="UC Irvine", role="BA Business Economics", file="uci", brand="#0064A4"),
         dict(name="Ontario Jr. Reign", role="Video analytics · ops", file="ojr", brand="#111111"),
-        dict(name="Trojans Sports Research Lab", role="Program manager", file="tsrl", brand="#990000"),
+        dict(name="Trojan Sports Research Lab", role="Program manager", file="tsrl", brand="#990000"),
         dict(name="Excel Sports Management", role="Performance analytics", file="excel", brand="#1F2937"),
         dict(name="China Merchants Securities", role="Investment banking", file="cms", brand="#B4232A"),
     ],
@@ -59,7 +103,7 @@ SHARED = dict(
          "about. The methods are the same either way — the difference is whether I'm interested at "
          "eleven at night, and with sport I always am."),
     ],
-    share_desc="Business and sports analyst finishing an MS in Business Analytics at USC "
+    share_desc="Business and sports analyst with an MS in Business Analytics from USC "
                "Marshall. Churn and retention, workforce economics, match and season "
                "analysis, and athlete performance data — with the working shown.",
     email="xingyang@marshall.usc.edu",
@@ -86,56 +130,14 @@ MODES = {
     name_pre="Hi, I'm 『Xingyang』",
     role="Data Analyst &amp; Scientist",
     lede="A team-oriented analyst who values data and technology, but believes the real foundation "
-         "is still human insight, judgment and interaction. Right now I'm finishing a Master's in "
-         "Business Analytics at USC Marshall.",
+         "is still human insight, judgment and interaction. I finished my Master's in Business "
+         "Analytics at USC Marshall in May.",
     nav_tag="Data &amp; Business Analytics",
 
-    about_title="Data is the tool. The judgment around it is the work.",
-    about=[
-        "My background is in business analytics and economics, and I'm especially interested in "
-        "work across business, sports, performance and decision-making. I enjoy using data, "
-        "visualization and new technology to make sense of problems and move toward better answers. "
-        "But to me the work is never just about tools — it's also about communication, context, "
-        "domain understanding, and knowing how to turn analysis into something useful in the real world.",
-        "I don't see AI as an enemy, but as a partner — something to learn with, experiment with, "
-        "and use alongside human perspective to build better insight and better decisions.",
-        "The habit I've built along the way is checking my own work before anyone else has to. "
-        "A retention programme I'd sized at a 13x return was worth closer to 1.2x once I costed it "
-        "against real headcount. A model scoring well turned out to be answering a different question "
-        "than the one we'd asked. Catching those myself matters more to me than the first number "
-        "looking good.",
-        "I started at UC Irvine at eighteen, in the middle of Covid, assuming I'd go back to China "
-        "after graduating and head into finance because that's where everyone said the money was. "
-        "That's changed. I still miss home and my family, but putting the work next to something I "
-        "actually care about turned out to feel completely different, and I'd rather keep going that way.",
-        "Outside of work I care about staying healthy, physically and mentally, and about the people "
-        "I keep around me. A free weekend is usually a pickup game — football or basketball — a film "
-        "in an actual cinema, live games with friends and family, and a good meal. There's music on "
-        "most of the day.",
-        "Growing up in China and studying in the US gave me two registers and I use both. The Chinese "
-        "side is where the humility and the team-first instinct come from, and why I'm meticulous "
-        "about work and careful in relationships. The US side is where I picked up the confidence and "
-        "the ability to stay relaxed. Moving between the two is genuinely useful when the same finding "
-        "has to land in two very different rooms.",
-    ],
-    about_kicker="What I bring",
-    brings=[
-        ("Structured problem solving",
-         "Starting from the decision someone actually needs to make, then working back to what the "
-         "data has to answer — rather than starting from whatever is in the file."),
-        ("Data with context",
-         "A number means little without knowing how it was collected, what it leaves out, and who "
-         "is going to act on it. I spend as much time on that as on the modelling."),
-        ("Communication that translates",
-         "Most of the people who need an answer aren't analysts. Getting a finding across to a coach, "
-         "a manager or a room that doesn't share your vocabulary is part of the job, not an extra."),
-        ("Collaborative mindset",
-         "I've worked inside performance teams and run projects across a 200+ member lab. The useful "
-         "work almost always comes from the conversation, not from someone analysing alone."),
-        ("Curiosity that keeps expanding",
-         "Sports, business, performance, new tooling. I'd rather learn a new domain properly than "
-         "stay in one lane, and most of what I've found interesting came from that."),
-    ],
+    about_open="I'm a data analyst. I finished my Master's in Business Analytics at USC in May, and I "
+               "like building things people can actually use, like a report, a dashboard or a small tool.",
+    about_order=["path", "work", "with", "outside", "now"],
+    # used by make_og.py for the link-preview image
     about_list=[
         ("Churn and retention", "Who leaves, what actually drives it, and what keeping them is worth."),
         ("Pricing and risk", "Loss modelling on heavily skewed distributions where the average is useless."),
@@ -161,7 +163,7 @@ MODES = {
                    "about 80% of the recurring work out. I also built the R Shiny and Streamlit tools they "
                    "kept using after I left, which I care about more than the percentage.",
              tags=["R", "Python", "APIs", "ETL", "R Shiny", "Streamlit"]),
-        dict(logo="tsrl", org="Trojans Sports Research Lab", date="Jan 2025 — Present",
+        dict(logo="tsrl", org="Trojan Sports Research Lab", date="Jan 2025 — Present",
              role="Program & Project Manager",
              prose="I run analytics projects inside a 200+ member lab — five or more at a time, five to ten "
                    "people each. Most of the job is unglamorous: writing the data-collection standards, "
@@ -306,7 +308,7 @@ MODES = {
                  "something you build."),
              method="Two things were harder than they sound. The first is identity. There were no "
                     "IDs when I arrived, and the names genuinely collide — same name, same birth "
-                    "year, same position, same hometown, and in a couple of cases all four. A "
+                    "year, same gender, even the same hometown. A "
                     "colleague and I worked through that and wrote the data dictionary so it "
                     "would stay fixed after we left.<br><br>The second is that every machine "
                     "defines its metrics differently and exports them raw. Relative peak force or "
@@ -348,46 +350,9 @@ MODES = {
          "a coach as whether it holds up statistically.",
     nav_tag="Sports Analytics",
 
-    about_title="The data matters. So does knowing the game around it.",
-    about=[
-        "Football came from my family before it came from me. My dad and my cousin are the kind of "
-        "enthusiasts who plan the week around fixtures, and they're the reason I started playing. My "
-        "first real memory of watching is the 2010 World Cup — I saw Ronaldo and I was genuinely "
-        "shocked. He's been my idol ever since, and he's how I ended up with Real Madrid.",
-        "I've tried to see as much of it live as I can since: Bayern against Arsenal in Shanghai, "
-        "Real Madrid's preseason in Vegas and LA, Euro 2024, the 2026 World Cup — and somewhere in "
-        "all that, finally watching Ronaldo play in person. I still follow my hometown club, and I've "
-        "still got the photo with their player of the year.",
-        "A lot of football analysis rests on claims nobody has actually checked — that possession wins "
-        "matches, that the crowd drives home advantage, that Europe's big five out-compete MLS. Each of "
-        "those is testable, and each one weakens or reverses when you run it properly. I find that more "
-        "interesting than confirming what people already believe.",
-        "That includes my own work. I once reported a classifier at 88–90% accuracy before noticing "
-        "that 86% of the data sat in one class — the model was mostly just answering with the "
-        "majority and missing more than half of the cases I actually cared about. Going back and "
-        "rebuilding the way it was scored is the part of that project I'd defend.",
-        "Alongside the analysis, two seasons inside sports performance — building athlete pipelines, "
-        "working on readiness monitoring, and making tools the coaching staff kept using after I left. "
-        "That part taught me that a finding nobody can act on isn't finished.",
-    ],
-    about_kicker="What I bring",
-    brings=[
-        ("Structured problem solving",
-         "Starting from the decision someone actually needs to make, then working back to what the "
-         "data has to answer — rather than starting from whatever is in the file."),
-        ("Data with context",
-         "A number means little without knowing how it was collected, what it leaves out, and who "
-         "is going to act on it. I spend as much time on that as on the modelling."),
-        ("Communication that translates",
-         "Most of the people who need an answer aren't analysts. Getting a finding across to a coach, "
-         "a manager or a room that doesn't share your vocabulary is part of the job, not an extra."),
-        ("Collaborative mindset",
-         "I've worked inside performance teams and run projects across a 200+ member lab. The useful "
-         "work almost always comes from the conversation, not from someone analysing alone."),
-        ("Curiosity that keeps expanding",
-         "Sports, business, performance, new tooling. I'd rather learn a new domain properly than "
-         "stay in one lane, and most of what I've found interesting came from that."),
-    ],
+    about_open="I'm a sports analyst. I grew up around football because of my dad and my cousin, and now I "
+               "get to work on the data side of sports.",
+    about_order=["path", "outside", "work", "with", "now"],
     about_list=[
         ("Match and season analysis", "Possession, chance creation, home advantage, competitive balance."),
         ("Player and roster evaluation", "What transfers across clubs, and what was only ever context."),
@@ -412,7 +377,7 @@ MODES = {
                    "pipeline that fed three to ten athlete reviews a week for 200+ athletes. The R Shiny "
                    "and Streamlit dashboards I built are still in use, which is the part I'd point at.",
              tags=["R", "Python", "Athlete monitoring", "R Shiny", "Streamlit"]),
-        dict(logo="tsrl", org="Trojans Sports Research Lab", date="Jan 2025 — Present",
+        dict(logo="tsrl", org="Trojan Sports Research Lab", date="Jan 2025 — Present",
              role="Program & Project Manager",
              prose="I manage sports research projects inside a 200+ member lab — five or more at a time, "
                    "five to ten people each, built around student schedules. Two of the projects I worked "
@@ -626,7 +591,7 @@ MODES = {
                  "something you build."),
              method="Two things were harder than they sound. The first is identity. There were no "
                     "IDs when I arrived, and the names genuinely collide — same name, same birth "
-                    "year, same position, same hometown, and in a couple of cases all four. A "
+                    "year, same gender, even the same hometown. A "
                     "colleague and I worked through that and wrote the data dictionary so it "
                     "would stay fixed after we left.<br><br>The second is that every machine "
                     "defines its metrics differently and exports them raw. Relative peak force or "

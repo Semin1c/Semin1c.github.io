@@ -106,13 +106,6 @@ h1{font-size:clamp(33px,5.2vw,54px);line-height:1.08;letter-spacing:-.033em;marg
 .greet .zh{color:var(--accent);font-weight:700;transition:color var(--swap)}
 .role{font-size:clamp(15px,1.9vw,18px);font-weight:600;color:var(--accent);margin:0 0 20px;
   letter-spacing:.01em;transition:color var(--swap)}
-.brings{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
-.bring{display:grid;grid-template-columns:38px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);
-  align-items:start}
-.bring .n{font-size:14px;font-weight:700;color:var(--accent);padding-top:2px;transition:color var(--swap);
-  font-variant-numeric:tabular-nums}
-.bring h4{margin:0 0 6px;font-size:17px;letter-spacing:-.012em}
-.bring p{margin:0;color:var(--muted);font-size:15.5px;max-width:640px}
 .lede{font-size:clamp(17px,2.05vw,19.5px);color:var(--muted);max-width:640px;margin:0 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14.5px;
@@ -126,6 +119,19 @@ section{padding:52px 0;border-top:1px solid var(--line)}
 .kicker{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:13px}
 h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.022em;margin:0 0 15px;font-weight:700}
 h3{letter-spacing:-.015em}
+.ab{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px 44px;padding:40px 0}
+.ab h2{font-size:21px;line-height:1.3;margin:0;letter-spacing:-.01em}
+.ab-body{max-width:640px;font-size:17px;line-height:1.7;color:#334155}
+.ab-body p{margin:0 0 16px}.ab-body>p:last-child{margin-bottom:0}
+.ab-hero{display:flex;gap:48px;align-items:center;justify-content:space-between}
+.ab-open{font-size:clamp(18px,2.2vw,21px);line-height:1.55;color:var(--ink);max-width:600px;margin:0}
+.ab-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
+.ab-row img{aspect-ratio:4/5;object-fit:cover}
+.ab-photo{margin:0}.ab-photo img{display:block;width:100%;height:auto;border-radius:12px}
+.ab-photo figcaption{font-size:13.5px;color:var(--muted);margin-top:9px}
+.ab-portrait{flex:0 0 280px;margin:0}
+@media(max-width:760px){.ab{grid-template-columns:1fr;gap:12px;padding:32px 0}
+  .ab-hero{flex-direction:column;align-items:flex-start;gap:28px}.ab-portrait{flex:none;width:min(280px,100%)}}
 .prose{font-size:17px;color:#334155;max-width:700px}
 .prose p{margin:0 0 15px}
 
@@ -244,12 +250,7 @@ h3{letter-spacing:-.015em}
 .nowrow{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:baseline}
 .nowrow dt{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .nowrow dd{margin:0;font-size:15.5px;color:#334155}
-.portrait{width:150px;height:150px;border-radius:16px;object-fit:cover;border:1px solid var(--line);
-  float:right;margin:0 0 20px 26px;background:var(--card)}
-.portrait.ph{display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);
-  text-align:center;padding:14px;line-height:1.45}
-@media(max-width:620px){.nowrow{grid-template-columns:1fr;gap:3px}
-  .portrait{float:none;margin:0 0 20px}}
+@media(max-width:620px){.nowrow{grid-template-columns:1fr;gap:3px}}
 .faq{margin-top:24px;border-top:1px solid var(--line)}
 .q{border-bottom:1px solid var(--line)}
 .q summary{cursor:pointer;padding:19px 34px 19px 0;font-size:16.5px;font-weight:600;
@@ -326,7 +327,10 @@ footer a{color:var(--muted)}
 .row span:first-child{min-width:150px;color:var(--muted);font-weight:600}
 
 @media(max-width:760px){
-  nav{display:none}
+  .bar{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:8px}
+  .modes{margin-left:auto}
+  nav{order:3;width:100%;margin:0;gap:0;justify-content:space-between}
+  nav a{font-size:clamp(12.5px,3.8vw,14.5px)}
   .job{grid-template-columns:1fr;gap:8px;padding:18px;margin:0 0 10px}
   .job .when{padding-top:0}
   .bar{gap:12px}
@@ -637,14 +641,6 @@ def currently():
 </div>"""
 
 
-def brings(m):
-    rows = ""
-    for i, (title, body) in enumerate(m["brings"], 1):
-        rows += (f'<div class="bring"><div class="n">{i:02d}</div>'
-                 f'<div><h4>{title}</h4><p>{body}</p></div></div>')
-    return f'<div class="brings">{rows}</div>'
-
-
 def barchart(v):
     rows = ""
     for label, val, shown, hot in v["rows"]:
@@ -682,12 +678,6 @@ def page_index():
   </div>
 </div>"""
 
-    def what_i_bring(m):
-        return (f'<div class="kicker">{m["about_kicker"]}</div>'
-                f'<h2>Beyond tools and titles</h2>'
-                f'<p class="prose">This is the kind of perspective I bring to the work.</p>'
-                f'{brings(m)}')
-
     def feat(m):
         return f"""<div class="kicker">Selected work</div>
 <h2>{m['proj_title']}</h2>
@@ -701,25 +691,36 @@ a portfolio should be read, not scrolled past.</div>"""
                  + "<section>" + per_mode(feat) + "</section>")
 
 
+def about_photo(slot):
+    """A photo slot renders nothing until assets/about/<slot>.jpg exists."""
+    if not (ASSETS / "about" / f"{slot}.jpg").exists():
+        return ""
+    alt, cap = SHARED["about_photos"][slot]
+    caption = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return f'<figure class="ab-photo ab-{slot}"><img src="assets/about/{slot}.jpg" alt="{alt}">{caption}</figure>'
+
+
 def page_about():
+    def section(key):
+        title, paras = SHARED["about"][key]
+        row = "".join(about_photo(n) for n in ("match", "playing", "home")) if key == "outside" else ""
+        photo = f'<div class="ab-row">{row}</div>' if row else ""
+        extra = currently() if key == "now" else ""
+        return (f'<section class="ab"><h2>{title}</h2><div class="ab-body">'
+                + "".join(f"<p>{p}</p>" for p in paras) + photo + extra + "</div></section>")
+
     def block(m):
-        paras = "".join(f"<p>{p}</p>" for p in m["about"])
-        minis = brings(m)
-        skills = "".join(
-            f'<div class="row"><span>{t}</span><span>{d}</span></div>' for t, d in m["skills"])
-        return f"""<div class="hero" style="padding-bottom:30px">
-  <span class="eyebrow">{m['eyebrow']}</span>
-  <h1 style="font-size:clamp(28px,4vw,42px)">{m['about_title']}</h1>
+        return f"""<div class="hero ab-hero" style="padding-bottom:38px">
+  <div>
+  <h1 style="font-size:clamp(30px,4.4vw,46px)">Hi, I'm Simon.</h1>
   <div class="rule"></div>
+  <p class="ab-open">{m['about_open']}</p>
+  </div>
+  {about_photo("portrait")}
 </div>
-<div class="prose">{SHARED['portrait']}{paras}</div>
-<section><div class="kicker">{m['about_kicker']}</div><h2>Beyond tools and titles</h2>{minis}</section>
-<section><div class="kicker">Skills</div><h2>What I work with</h2><div class="rows">{skills}</div></section>"""
+{''.join(section(k) for k in m['about_order'])}"""
 
-
-    return shell("About", "about", per_mode(block)
-                 + '<section><div class="kicker">Outside the work</div>'
-                   '<h2>What I\'m up to right now</h2>' + currently() + "</section>")
+    return shell("About", "about", per_mode(block))
 
 
 def page_experience():
@@ -751,10 +752,16 @@ def page_experience():
 </div>
 <div class="xp">{items}</div>"""
 
+    def skills(m):
+        rows = "".join(f'<div class="row"><span>{t}</span><span>{d}</span></div>' for t, d in m["skills"])
+        return (f'<section><div class="kicker">Skills</div><h2>What I work with</h2>'
+                f'<div class="rows">{rows}</div></section>')
+
     return shell("Experience", "experience",
                  per_mode(block)
                  + f'<section><div class="kicker">Education</div><h2>Where I trained</h2>'
-                   f'<div class="xp">{edu}</div></section>')
+                   f'<div class="xp">{edu}</div></section>'
+                 + per_mode(skills))
 
 
 def page_projects():
