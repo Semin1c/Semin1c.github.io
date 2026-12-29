@@ -3,11 +3,7 @@ Site content — everything the pages render, in one place.
 
 Two identities share a person: the accent colour, copy, experience framing and
 project set all swap between them. Facts stay constant; only emphasis moves.
-Source of truth for experience wording is the canonical resume set in
-~/Desktop/Simon Job Search 2026/01 Base Resumes/00 Canonical Bases.
 """
-
-BASE = "/Users/7ang/Desktop/Github Academic Project"
 
 SHARED = dict(
     name="Simon Chen",
@@ -212,7 +208,7 @@ MODES = {
              lead="I expected price and plan tier to do most of the work. They barely register. "
                   "How much someone watches separates leavers from stayers so cleanly that if you "
                   "take viewing behaviour out, three different models collapse to near guesswork.",
-             fig=f"{BASE}/MKT 566 - Netflix Churn Prediction (2025 Fall)/Git Version/figures/churn_by_engagement.png",
+             img="assets/analyst_churn_by_engagement.png",
              cap="Subscribers who barely watch churn at 61%. Regular watchers, 1%. "
                  "Nothing else in the dataset comes close to separating them like this.",
              useful=(
@@ -234,7 +230,7 @@ MODES = {
                   "account for roughly a third of all departures. Business travel, overtime and "
                   "how long since someone was promoted carry most of the signal that survives "
                   "controls.",
-             fig=f"{BASE}/DSO 550 - IBM Employee Attrition ROI (2026 Spring)/Git Version/outputs/figures/exec/step2_driver_odds_ratio.png",
+             img="assets/analyst_step2_driver_odds_ratio.png",
              cap="Odds of leaving, against the company baseline. Frequent travel roughly "
                  "doubles it; the factors below the line are the ones that hold someone.",
              useful=(
@@ -256,7 +252,7 @@ MODES = {
                   "for funding it. Tested directly, rep attributes correlate near zero with sales "
                   "per rep — and when I went back and tested the manager effect I had recommended "
                   "instead, that didn't hold either. Nothing in this book separates reps.",
-             fig=f"{BASE}/DSO 550 - People Analytics Power BI Dashboards (2026 Spring)/Git Version/figures/what_actually_drives_sales.png",
+             img="assets/analyst_what_actually_drives_sales.png",
              cap="Training, age and tenure against sales per rep: all three sit on top of zero.",
              useful=(
                      "A dashboard that stops money being spent is doing its job, and this one "
@@ -277,7 +273,7 @@ MODES = {
         dict(tag="Athlete performance · Excel Sports Management", title="Athlete Testing Pipeline & Client Reporting",
              scale="200+ athletes, elite high school to pro · 5+ systems and APIs",
              cover="assets/covers/esm_pipeline_analyst.png",
-             fig="assets/figures/analyst/pipeline.png",
+             img="assets/analyst_pipeline.png",
              cap="Five systems in, one record out. The box in the middle is where the time goes.",
              stack="R · Python · R Shiny · Streamlit · ETL",
              lead="Before this existed, someone on the team was taking a laptop to the beach at "
@@ -457,7 +453,7 @@ MODES = {
              lead="I tested 23 possession metrics across eight Premier League seasons. On clubs "
                   "the model had never seen, touches in the opposition box on their own did "
                   "better than all 23 together.",
-             fig=f"{BASE}/DSO 579 - Premier League Possession Analysis (2025 Spring)/Git Version/figures/what_predicts_chances.png",
+             img="assets/sports_what_predicts_chances.png",
              cap="One variable against the full metric set, scored out of sample. Most of what "
                  "we measure about possession is describing the same thing several times over.",
              useful=(
@@ -479,7 +475,7 @@ MODES = {
                   "the back-to-back in a third city in four nights. Split it into rest and travel "
                   "and only one of them is real. A team with two more days off wins 57% of the "
                   "time. Miles flown predicts essentially nothing.",
-             fig=f"{BASE}/NBA Schedule Difficulty (2026 Spring)/Git Version/figures/rest_advantage.png",
+             img="assets/sports_rest_advantage.png",
              cap="Win rate by rest advantage, every regular-season game 2014–2023. Monotonic "
                  "across every step, and decided before anyone takes a shot.",
              useful=(
@@ -503,7 +499,7 @@ MODES = {
                   "until you account for which clubs fill big stadiums, and then it's nothing. "
                   "The referee spread sits inside what random shuffling produces. What's left is "
                   "territorial — home sides create more, they don't finish better.",
-             fig=f"{BASE}/DSO 579 - First Goal Scoring Analysis (2025 Spring)/Git Version/figures/crowd_confound.png",
+             img="assets/sports_crowd_confound.png",
              cap="Attendance against home points, before and after holding club quality "
                  "constant. The relationship is the clubs, not the crowd.",
              useful=(
@@ -560,7 +556,7 @@ MODES = {
         dict(tag="Athlete performance · Excel Sports Management", title="Athlete Testing Pipeline & Client Reporting",
              scale="200+ athletes, elite high school to pro · 5+ systems and APIs",
              cover="assets/covers/esm_pipeline_sports.png",
-             fig="assets/figures/sports/pipeline.png",
+             img="assets/sports_pipeline.png",
              cap="Five systems in, one record out. The box in the middle is where the time goes.",
              stack="R · Python · R Shiny · Streamlit · athlete monitoring",
              lead="Before this existed, someone on the team was taking a laptop to the beach at "
