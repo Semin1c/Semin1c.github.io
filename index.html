@@ -21,7 +21,10 @@
 <meta name="twitter:image" content="https://semin1c.github.io/assets/og_analyst.png">
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(max-width:760px){html{scroll-padding-top:142px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
 :root{
   --accent:#990000;--accent-soft:#9900001a;--gold:#FFCC00;
   --ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#fff;--card:#F8FAFC;
@@ -297,6 +300,10 @@ footer a{color:var(--muted)}
   .job{grid-template-columns:1fr;gap:8px;padding:18px;margin:0 0 10px}
   .job .when{padding-top:0}
   .bar{gap:12px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .row,.row>*{min-width:0;overflow-wrap:anywhere}
+  .proj,.card,.job{min-width:0;overflow-wrap:anywhere}
+  .modes{flex-shrink:0}
   .modes a{padding:8px 11px;font-size:12px}
   .hero{padding:48px 0 38px}
 }
@@ -309,7 +316,7 @@ footer a{color:var(--muted)}
   <div class="modes"><span class="pill"></span><a href="?mode=analyst" data-mode="analyst">Data / Business</a><a href="?mode=sports" data-mode="sports">Sports</a></div>
 </div></header>
 <main class="wrap">
-<div data-mode-block="analyst" hidden><div class="hero">
+<div data-mode-block="analyst"><div class="hero">
   <p class="greet">Hi, I'm <span class='zh'>『Xingyang』</span></p>
   <h1>Simon Chen</h1>
   <p class="role">Data Analyst &amp; Scientist</p>
@@ -329,7 +336,7 @@ footer a{color:var(--muted)}
     <a class="btn btn-primary" href="about.html" data-keepmode>More about me</a>
     <a class="btn btn-ghost" href="projects.html" data-keepmode>Selected work</a>
   </div>
-</div></div><section><div data-mode-block="analyst" hidden><div class="kicker">Selected work</div>
+</div></div><section><div data-mode-block="analyst"><div class="kicker">Selected work</div>
 <h2>Work that reached a decision</h2>
 <p class="prose">Churn, workforce economics, and a dashboard that ended up arguing against every budget it was built to justify.</p>
 <div class="cards"><a class="card" href="projects.html#analyst-netflix-subscriber-churn" data-keepmode>
@@ -387,6 +394,14 @@ a portfolio should be read, not scrolled past.</div></div></section>
 </footer>
 <script>
 const ACCENTS={"analyst":{accent:"#990000",gold:"#FFCC00",title:"Data & Business Analytics"},"sports":{accent:"#0064A4",gold:"#FFD200",title:"Sports Analytics"}};
+function projectTarget(hash, mode) {
+  if (!hash) return null;
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+  const suffix = id.replace(/^(analyst|sports)-/, '');
+  const target = document.getElementById(mode + '-' + suffix);
+  return target && target.matches('article.proj') ? target : null;
+}
 function applyMode(m,animate){
   const c=ACCENTS[m]; if(!c) return;
   const go=()=>{
@@ -411,7 +426,13 @@ function applyMode(m,animate){
     try{localStorage.setItem('mode',m)}catch(e){}
     try{const u=new URL(location.href);u.searchParams.set('mode',m);
         if(ed==='1') u.searchParams.set('edit','1');
-        history.replaceState({},'',u);}catch(e){}
+        const target = projectTarget(u.hash, m);
+        const stale = /^#(analyst|sports)-/.test(u.hash) && !target;
+        if (target) u.hash = target.id;
+        else if (stale) u.hash = '';
+        history.replaceState({},'',u);
+        if (target) requestAnimationFrame(()=>target.scrollIntoView());
+        else if (stale) window.scrollTo(0,0);}catch(e){}
   };
   if(!animate){go();return;}
   document.body.classList.add('swapping');
@@ -425,17 +446,9 @@ document.querySelector('.modes').addEventListener('click',e=>{
 });
 let start=null;
 try{start=new URL(location.href).searchParams.get('mode')}catch(e){}
-if(!ACCENTS[start]){try{start=localStorage.getItem('mode')}catch(e){}}
-const MODE0=ACCENTS[start]?start:'analyst';
+if(!Object.hasOwn(ACCENTS,start)){try{start=localStorage.getItem('mode')}catch(e){}}
+const MODE0=Object.hasOwn(ACCENTS,start)?start:'analyst';
 applyMode(MODE0,false);
-/* An inbound #link lands while every mode block is still hidden, so the browser
-   finds nothing to scroll to. Go there now that this mode's block is showing.
-   The second lookup catches older links written before ids carried the mode. */
-if(location.hash){
-  const want=decodeURIComponent(location.hash.slice(1));
-  const t=document.getElementById(want)||document.getElementById(MODE0+'-'+want);
-  if(t) requestAnimationFrame(()=>t.scrollIntoView());
-}
 addEventListener('resize',()=>{const a=document.querySelector('.modes a[aria-current="true"]');if(a)movePill(a)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   e.target.querySelectorAll('.bfill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*70));

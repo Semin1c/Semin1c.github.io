@@ -3,8 +3,7 @@ Build the portfolio site.
 
 Five real pages (index, about, experience, projects, contact), each carrying both
 identities. The visitor's mode is read from ?mode=, falls back to what they chose
-last, then to analyst. Nav links carry the mode so it survives navigation even
-with JavaScript disabled.
+last, then to analyst. The default view remains readable without JavaScript.
 
     python3 build_site.py            -> writes into this folder
     python3 build_site.py <out_dir>  -> writes elsewhere
@@ -18,7 +17,8 @@ from pathlib import Path
 from content import SHARED, MODES
 
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-ASSETS = OUT / "assets"
+ROOT = Path(__file__).resolve().parent
+ASSETS = ROOT / "assets"
 
 SITE = "https://semin1c.github.io"
 # inline favicon: a cardinal square with a gold bar, no extra request
@@ -33,32 +33,28 @@ PAGES = [("index", "Home"), ("about", "About"), ("experience", "Experience"),
 
 
 # --------------------------------------------------------------------- assets
-def copy_figures():
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    seen = {}
+def copy_assets():
+    """Use checked-in chart exports. Never depend on a private source directory."""
+    required = {"assets/og_analyst.png"}
     for mode in MODES.values():
-        for p in mode["projects"]:
-            src = p.get("fig")
-            if not src:
-                p["img"] = None
-                continue
-            src = Path(src)
-            if not src.exists():
-                print(f"  ! missing figure: {src.name}")
-                p["img"] = None
-                continue
-            name = f"{mode['key']}_{src.stem}{src.suffix}"
-            if src not in seen:
-                shutil.copy2(src, ASSETS / name)
-                seen[src] = name
-            p["img"] = f"assets/{seen[src]}"
-    print(f"  copied {len(seen)} figures")
+        for project in mode["projects"]:
+            required.update(project[k] for k in ("img", "cover") if project.get(k))
+    missing = sorted(path for path in required if not (ROOT / path).is_file())
+    if missing:
+        raise FileNotFoundError("Missing portfolio assets: " + ", ".join(missing))
+    if OUT != ROOT:
+        if OUT == ASSETS or ASSETS in OUT.parents:
+            raise ValueError("Choose a preview directory outside assets/")
+        shutil.copytree(ASSETS, OUT / "assets", dirs_exist_ok=True)
 
 
 # ------------------------------------------------------------------------ css
 CSS = """
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(max-width:760px){html{scroll-padding-top:142px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
 :root{
   --accent:#990000;--accent-soft:#9900001a;--gold:#FFCC00;
   --ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#fff;--card:#F8FAFC;
@@ -334,6 +330,10 @@ footer a{color:var(--muted)}
   .job{grid-template-columns:1fr;gap:8px;padding:18px;margin:0 0 10px}
   .job .when{padding-top:0}
   .bar{gap:12px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .row,.row>*{min-width:0;overflow-wrap:anywhere}
+  .proj,.card,.job{min-width:0;overflow-wrap:anywhere}
+  .modes{flex-shrink:0}
   .modes a{padding:8px 11px;font-size:12px}
   .hero{padding:48px 0 38px}
 }
@@ -341,6 +341,14 @@ footer a{color:var(--muted)}
 
 JS = """
 const ACCENTS=__ACCENTS__;
+function projectTarget(hash, mode) {
+  if (!hash) return null;
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+  const suffix = id.replace(/^(analyst|sports)-/, '');
+  const target = document.getElementById(mode + '-' + suffix);
+  return target && target.matches('article.proj') ? target : null;
+}
 function applyMode(m,animate){
   const c=ACCENTS[m]; if(!c) return;
   const go=()=>{
@@ -365,7 +373,13 @@ function applyMode(m,animate){
     try{localStorage.setItem('mode',m)}catch(e){}
     try{const u=new URL(location.href);u.searchParams.set('mode',m);
         if(ed==='1') u.searchParams.set('edit','1');
-        history.replaceState({},'',u);}catch(e){}
+        const target = projectTarget(u.hash, m);
+        const stale = /^#(analyst|sports)-/.test(u.hash) && !target;
+        if (target) u.hash = target.id;
+        else if (stale) u.hash = '';
+        history.replaceState({},'',u);
+        if (target) requestAnimationFrame(()=>target.scrollIntoView());
+        else if (stale) window.scrollTo(0,0);}catch(e){}
   };
   if(!animate){go();return;}
   document.body.classList.add('swapping');
@@ -379,17 +393,9 @@ document.querySelector('.modes').addEventListener('click',e=>{
 });
 let start=null;
 try{start=new URL(location.href).searchParams.get('mode')}catch(e){}
-if(!ACCENTS[start]){try{start=localStorage.getItem('mode')}catch(e){}}
-const MODE0=ACCENTS[start]?start:'analyst';
+if(!Object.hasOwn(ACCENTS,start)){try{start=localStorage.getItem('mode')}catch(e){}}
+const MODE0=Object.hasOwn(ACCENTS,start)?start:'analyst';
 applyMode(MODE0,false);
-/* An inbound #link lands while every mode block is still hidden, so the browser
-   finds nothing to scroll to. Go there now that this mode's block is showing.
-   The second lookup catches older links written before ids carried the mode. */
-if(location.hash){
-  const want=decodeURIComponent(location.hash.slice(1));
-  const t=document.getElementById(want)||document.getElementById(MODE0+'-'+want);
-  if(t) requestAnimationFrame(()=>t.scrollIntoView());
-}
 addEventListener('resize',()=>{const a=document.querySelector('.modes a[aria-current="true"]');if(a)movePill(a)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   e.target.querySelectorAll('.bfill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*70));
@@ -534,7 +540,7 @@ def shell(title, active, body):
 def per_mode(render):
     """Render a block once per mode; only the active one is shown."""
     return "".join(
-        f'<div data-mode-block="{k}" hidden>{render(m)}</div>' for k, m in MODES.items())
+        f'<div data-mode-block="{k}"{"" if k == "analyst" else " hidden"}>{render(m)}</div>' for k, m in MODES.items())
 
 
 def card(p, k):
@@ -738,7 +744,7 @@ def page_experience():
     edu = "".join(f"""<div class="job edu">
   <div class="when"><span class="jlogo">{mark_for(e.get("logo"), name=e["school"])}</span>{e['date']}</div>
   <div>
-    <h4>{e['degree']} <span class="at">· {e['school'].split(',')[0]}</span></h4>
+    <h4>{e['degree']} <span class="at">· {e['school']}</span></h4>
     <p>{e['note']}</p>
   </div>
 </div>""" for e in SHARED["education"])
@@ -808,7 +814,7 @@ BUILDERS = {"index": page_index, "about": page_about, "experience": page_experie
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    copy_figures()
+    copy_assets()
     for page, _ in PAGES:
         (OUT / f"{page}.html").write_text(BUILDERS[page]())
         print(f"  wrote {page}.html")
